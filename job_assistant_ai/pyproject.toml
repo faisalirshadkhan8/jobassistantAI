@@ -1,0 +1,47 @@
+[project]
+name = "job_assistant_ai"
+version = "0.1.0"
+description = "job-assistant-ai using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    # CrewAI Core - Latest stable
+    "crewai[tools]>=0.86.0,<1.0.0",
+    
+    # API Framework
+    "fastapi>=0.115.0,<0.116.0",
+    "uvicorn[standard]>=0.32.0,<0.33.0",
+    "python-multipart>=0.0.12,<0.1.0",
+    
+    # LLM Integration
+    "langchain-groq>=0.2.0,<0.3.0",
+    "langchain>=0.3.0,<0.4.0",
+    "langchain-community>=0.3.0,<0.4.0",
+    
+    # Document Processing
+    "pypdf>=5.1.0,<6.0.0",
+    "python-docx>=1.1.2,<2.0.0",
+    "pdfplumber>=0.11.0,<0.12.0",
+    
+    # Additional Utilities
+    "pydantic>=2.10.0,<3.0.0",
+    "pydantic-settings>=2.6.0,<3.0.0",
+    "python-dotenv>=1.0.1,<2.0.0",
+    "aiofiles>=24.1.0,<25.0.0",
+    "jinja2>=3.1.4,<4.0.0",
+]
+
+[project.scripts]
+job_assistant_ai = "job_assistant_ai.main:run"
+run_crew = "job_assistant_ai.main:run"
+train = "job_assistant_ai.main:train"
+replay = "job_assistant_ai.main:replay"
+test = "job_assistant_ai.main:test"
+run_with_trigger = "job_assistant_ai.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"

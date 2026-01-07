@@ -1,0 +1,71 @@
+"""
+Test document for resume parsing functionality.
+
+This is a sample resume to test text extraction capabilities.
+"""
+
+John Doe
+Software Engineer | AI Specialist
+Email: john.doe@example.com | Phone: +92-300-1234567
+LinkedIn: linkedin.com/in/johndoe | GitHub: github.com/johndoe
+Location: Lahore, Pakistan
+
+PROFESSIONAL SUMMARY
+Results-driven Software Engineer with 3+ years of experience in full-stack development
+and AI integration. Proven track record of delivering scalable web applications and
+implementing machine learning solutions for business problems.
+
+TECHNICAL SKILLS
+- Languages: Python, JavaScript, TypeScript, SQL
+- Frameworks: React, Node.js, FastAPI, Django, Flask
+- AI/ML: TensorFlow, PyTorch, LangChain, CrewAI, OpenAI APIs
+- Databases: PostgreSQL, MongoDB, Redis
+- Tools: Docker, Git, AWS, CI/CD, Kubernetes
+
+PROFESSIONAL EXPERIENCE
+
+Senior Software Engineer | Tech Solutions Ltd, Lahore
+January 2023 - Present
+- Led development of AI-powered customer service platform using CrewAI and LangChain
+- Improved system performance by 40% through optimization of database queries
+- Mentored team of 3 junior developers on best practices and code quality
+- Implemented CI/CD pipelines reducing deployment time by 60%
+
+Software Engineer | Innovation Hub, Karachi
+June 2021 - December 2022
+- Developed and maintained 5+ web applications using React and Node.js
+- Built RESTful APIs serving 10,000+ daily active users
+- Collaborated with cross-functional teams to deliver features on time
+- Reduced bug count by 30% through comprehensive unit testing
+
+PROJECTS
+
+Job Application Assistant (Personal Project)
+- Built multi-agent AI system using CrewAI to automate job application process
+- Integrated with Groq API for fast LLM inference
+- Technologies: Python, FastAPI, CrewAI, React, TailwindCSS
+
+E-commerce Platform
+- Full-stack e-commerce solution with payment gateway integration
+- Technologies: React, Node.js, MongoDB, Stripe API
+
+EDUCATION
+
+Bachelor of Science in Computer Science
+University of Engineering and Technology, Lahore
+CGPA: 3.8/4.0 | Graduated: 2021
+
+CERTIFICATIONS
+- AWS Certified Developer Associate
+- Microsoft Azure AI Fundamentals
+- Deep Learning Specialization (Coursera)
+
+ACHIEVEMENTS
+- Winner of National Hackathon 2022
+- Published research paper on AI applications in healthcare
+- Contributed to 10+ open-source projects
+
+LANGUAGES
+- English (Fluent)
+- Urdu (Native)
+- Punjabi (Native)

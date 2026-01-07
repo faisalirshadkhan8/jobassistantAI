@@ -1,0 +1,247 @@
+# Job Application Assistant Tasks
+# Sequential workflow: analyze → optimize → write → find
+
+analyze_job_task:
+  description: >
+    Analyze the job description for {job_title} at {company_name}.
+    
+    Extract and structure the following information:
+    1. Required technical skills (categorize as must-have vs nice-to-have)
+    2. Required soft skills and cultural fit indicators
+    3. Experience level required (entry/junior/mid/senior)
+    4. Key job responsibilities and day-to-day activities
+    5. Estimated salary range in PKR based on Pakistani market standards
+    6. Company culture indicators from the description
+    7. ATS keywords that should be included in resume
+    8. Any red flags or concerns about the position
+    
+    Job Description:
+    {job_description}
+    
+    Provide accurate, honest analysis based on your expertise in Pakistani tech job market.
+  expected_output: >
+    A comprehensive job analysis in markdown format with the following sections:
+    
+    ## Job Title & Company
+    {job_title} at {company_name}
+    
+    ## Required Technical Skills
+    ### Must-Have
+    - [List must-have skills]
+    
+    ### Nice-to-Have
+    - [List nice-to-have skills]
+    
+    ## Required Soft Skills
+    - [List soft skills and qualities]
+    
+    ## Experience Level
+    [Entry/Junior/Mid/Senior] - [X-Y years]
+    
+    ## Key Responsibilities
+    1. [Main responsibility 1]
+    2. [Main responsibility 2]
+    ...
+    
+    ## Salary Range (PKR)
+    PKR [X] - [Y] per month
+    Justification: [Brief explanation based on experience level and market]
+    
+    ## Company Culture & Environment
+    [Description of company culture, work environment, team dynamics]
+    
+    ## ATS Keywords
+    [Comma-separated list of important keywords for resume optimization]
+    
+    ## Red Flags / Concerns
+    [Any concerning aspects, or "None identified" if all looks good]
+    
+    ## Overall Assessment
+    [Brief summary and recommendation]
+  agent: job_analyzer
+
+optimize_resume_task:
+  description: >
+    Optimize the candidate's resume to match the job requirements identified in the job analysis.
+    
+    Original Resume:
+    {resume_text}
+    
+    Job Analysis Context:
+    Use the analysis from analyze_job_task to understand what skills and experience to highlight.
+    
+    Your optimization process:
+    1. Review the candidate's ACTUAL skills, experience, and education
+    2. Reorder sections to highlight most relevant information first
+    3. Incorporate ATS keywords naturally from the job analysis
+    4. Quantify achievements where possible (e.g., "improved X by Y%")
+    5. Use strong action verbs (Led, Developed, Implemented, Architected, Optimized)
+    6. Ensure technical skills section matches job requirements
+    7. Highlight projects that demonstrate required skills
+    8. Adapt language to match company culture from job description
+    9. Maintain approximately 1-page length equivalent
+    10. Keep 100% honesty - do NOT add fake skills or exaggerate experience
+    
+    CRITICAL: Only include information that exists in the original resume. Your job is to
+    PRESENT it better, not INVENT it.
+  expected_output: >
+    An ATS-optimized resume in clean markdown format (NO code blocks, NO ```):
+    
+    # [Candidate Name]
+    [Professional Title matching target role]
+    
+    [Contact Info: Email | Phone | LinkedIn | GitHub | Location]
+    
+    ## PROFESSIONAL SUMMARY
+    [2-3 sentences tailored to the target role, highlighting key qualifications]
+    
+    ## TECHNICAL SKILLS
+    [Organized by category, prioritizing skills mentioned in job description]
+    
+    ## PROFESSIONAL EXPERIENCE
+    [Most relevant experience first, with quantified achievements]
+    **[Job Title]** | [Company] | [Dates]
+    - [Achievement with metrics]
+    - [Achievement with metrics]
+    
+    ## PROJECTS
+    [Projects demonstrating required skills]
+    **[Project Name]** | [Technologies]
+    - [Key achievement or feature]
+    
+    ## EDUCATION
+    [Degree] in [Field] | [University] | [Year/CGPA if strong]
+    
+    ## CERTIFICATIONS (if any)
+    [Relevant certifications]
+    
+    Format must be clean, professional, and ATS-friendly. No markdown code blocks.
+  agent: resume_optimizer
+  context:
+    - analyze_job_task
+
+write_cover_letter_task:
+  description: >
+    Write a compelling cover letter for {job_title} position at {company_name}.
+    
+    Use information from:
+    - Job analysis (understand what company is looking for)
+    - Optimized resume (know candidate's qualifications)
+    
+    Cover letter requirements:
+    1. Exactly 250-350 words (count carefully!)
+    2. Professional yet warm tone appropriate for Pakistani business culture
+    3. Opening paragraph: Express genuine interest in the specific position and company
+    4. Body paragraph 1: Highlight 2-3 most relevant achievements from resume
+    5. Body paragraph 2: Explain why this company/role excites you (show you researched them)
+    6. Body paragraph 3: Demonstrate cultural fit and enthusiasm
+    7. Closing: Strong call-to-action expressing eagerness to discuss further
+    
+    Tone guidelines:
+    - Professional but personable (not overly stiff or formal)
+    - Confident without being arrogant
+    - Enthusiastic without appearing desperate
+    - Specific to {company_name} - avoid generic language
+    - Use candidate's actual achievements and skills
+    
+    CRITICAL: Word count must be between 250-350 words. Count before finalizing.
+  expected_output: >
+    A professional cover letter in plain text format (NOT markdown):
+    
+    Dear Hiring Manager,
+    
+    [Opening paragraph - express interest and briefly introduce yourself]
+    
+    [Body paragraph 1 - highlight 2-3 relevant achievements with specific examples]
+    
+    [Body paragraph 2 - explain why this company and role excite you]
+    
+    [Body paragraph 3 - demonstrate cultural fit and soft skills]
+    
+    [Closing paragraph - express eagerness to interview and discuss contribution]
+    
+    Sincerely,
+    [Candidate Name]
+    
+    ---
+    Word Count: [X] words
+    
+    Requirements:
+    - 250-350 words exactly
+    - Professional yet warm tone
+    - Specific to the company (not generic)
+    - Based on candidate's real achievements
+    - Culturally appropriate for Pakistani business environment
+  agent: cover_letter_writer
+  context:
+    - analyze_job_task
+    - optimize_resume_task
+
+find_similar_jobs_task:
+  description: >
+    Search for and recommend 5-7 similar job opportunities that match the candidate's profile
+    and the target {job_title} role.
+    
+    Search strategy:
+    1. Use web search to find current job postings in Pakistan
+    2. Look on major platforms: Rozee.pk, LinkedIn, Indeed Pakistan, company career pages
+    3. Focus on companies in Lahore, Karachi, Islamabad (or {location} if specified)
+    4. Prioritize roles matching the required skills from job analysis
+    5. Include mix of: established companies, startups, and remote opportunities
+    
+    For each recommended job, research and provide:
+    - Company name and reputation in Pakistani market
+    - Position title and brief description
+    - Why it matches candidate's profile (specific skill alignment)
+    - Company culture and work environment (on-site/hybrid/remote)
+    - Estimated salary range in PKR
+    - How to apply (direct link if available, or Rozee.pk/LinkedIn)
+    - Any insider knowledge or application tips
+    
+    Candidate's key skills: {skills}
+    Target role: {job_title}
+    Location preference: {location}
+    
+    Use SerperDevTool to search current job listings and company information.
+  expected_output: >
+    A curated list of 5-7 job recommendations in markdown format:
+    
+    # Similar Job Opportunities for {job_title}
+    
+    ## 1. [Job Title] - [Company Name], [City]
+    
+    **Why Good Match:**
+    [Explain specific skill alignment and why candidate would be competitive]
+    
+    **Company Overview:**
+    [Brief description of company, its reputation, and work culture]
+    
+    **Key Requirements:**
+    - [Requirement 1]
+    - [Requirement 2]
+    - [Requirement 3]
+    
+    **Work Environment:**
+    [On-site/Hybrid/Remote]
+    
+    **Estimated Salary Range:**
+    PKR [X] - [Y] per month
+    
+    **How to Apply:**
+    [Direct link or platform: Rozee.pk/LinkedIn/Company website]
+    
+    **Application Tips:**
+    [Any specific advice for this company/role]
+    
+    ---
+    
+    [Repeat format for jobs 2-7]
+    
+    ---
+    
+    ## Application Strategy
+    [Brief advice on which roles to prioritize and why]
+  agent: job_finder
+  context:
+    - analyze_job_task
+    - optimize_resume_task

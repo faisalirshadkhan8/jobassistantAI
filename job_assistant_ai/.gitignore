@@ -1,0 +1,33 @@
+.env
+__pycache__/
+.DS_Store
+
+# Output files
+outputs/
+*.pdf
+*.docx
+*.doc
+
+# Python
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
